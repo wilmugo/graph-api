@@ -11,8 +11,8 @@ Implementar un servicon API REST que permita la navegación y operaciones a trav
 - Definir el modelo de datos.
 - Diseñar enpoints para:
     - Crear Nodos
-    - Listar o navegar Nodos
-    - Obtener el detalle un nodo
+    - Listar nodos padres
+    - Listar nodos hijos a partir del padre
     - Eliminar nodos
 - Implementar endpoints
 
@@ -30,6 +30,7 @@ Implementar un servicon API REST que permita la navegación y operaciones a trav
 
 - Se debe poder enviar por los headers el idioma en formato ISO 639-1 y obtener el campo title del nodo o nodos traducido.
 - Se debe poner enviar una zona horaria y obtener el campo created_at en la zona horaria solicitada.
+- Al listar nodos se debe poder opcionalmente por un parametro la profundidad, de no pasarse debe devolver solo los hijos directos.
 - Se deben poder eliminar nodos, siempre y cuando no tengan hijos, si tiene hijos se debe indicar con un error.
 - Deberá realizarse una precarga de nodos en el sistema (Seeder).
 

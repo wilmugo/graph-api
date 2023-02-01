@@ -9,7 +9,7 @@ Desarrolladores **Backend** interesados en una posición de desarrollador.
 Implementar un servicon API REST que permita la navegación y operaciones a través de un árbol de nodos.
 
 - Definir el modelo de datos.
-- Diseñar enpoints para:
+- Diseñar endpoints para:
     - Crear Nodos
     - Listar nodos padres
     - Listar nodos hijos a partir del padre

@@ -20,27 +20,27 @@ Implementar un servicon API REST que permita la navegación y operaciones a trav
 
 - El árbol debe ser almacenado en una Base de Datos y es accedido mediante los enpoints definidos.
 
-- Los nodos deben poseer poseen la siguiente estructura: 
+- Los nodos deben poseer la siguiente estructura: 
 
   `{"id": 1,"parent": null,"title": "one","created_at":"2022-10-21 00:00:00"}` 
-     - id: representa el identificador unico de nodo.
-     - parent: Nodo padre, puede ser nulo y sería un nodo raíz el. El árbol puede tener varios nodos raíz.
+     - id: representa el identificador unico del nodo.
+     - parent: Nodo padre, puede ser nulo y sería un nodo raíz. El árbol puede tener varios nodos raíz.
      - title: Titulo del nodo, debe corresponder a la representación textual del id, por ejemplo, si el id es "1", el title sera "one".
      - created_at: Fecha y hora de cración del nodo en UTC
 
 - Se debe poder enviar por los headers el idioma en formato ISO 639-1 y obtener el campo title del nodo o nodos traducido.
 - Se debe poner enviar una zona horaria y obtener el campo created_at en la zona horaria solicitada.
 - Al listar nodos se debe poder opcionalmente por un parametro la profundidad, de no pasarse debe devolver solo los hijos directos.
-- Se deben poder eliminar nodos, siempre y cuando no tengan hijos, si tiene hijos se debe indicar con un error.
+- Se deben poder eliminar nodos, siempre y cuando no tengan hijos, De tener hijos se debe indicar con un error.
 - Deberá realizarse una precarga de nodos en el sistema (Seeder).
 
 ## Requerimientos Técnicos
 
-- El servicio debe estar diseñado e implementado basado las mejoras prácticas.
+- El servicio debe estar diseñado e implementado basado en las mejoras prácticas.
 - Se deben gestionar apropiadamente los errores.
 - Se debe proveer alguna documentación del API como swagger.
 - Se debe proveer instrucciones para correr el servicio y requerimientos. 
-- El Framework y tecnología a usar será de su elección en función a la posición que aplican:
+- El Framework y tecnología a usar será de su elección en función a la posición que aplican.
 - Pueden usar cualquier librería que consideren válida.
 - Debe llevarse el proyecto con Git para control de versiones.
 

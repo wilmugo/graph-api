@@ -1,55 +1,4 @@
-# Graph API - Tree Node Management
 
-API REST para navegación y operaciones en un árbol de nodos, desarrollada con Laravel 12 y Docker.
-
-## 🚀 Inicio Rápido
-
-### Opción 1: Script Automático (Recomendado)
-
-```bash
-chmod +x setup.sh
-./setup.sh
-```
-
-### Opción 2: Paso a Paso
-
-```bash
-# 1. Levantar contenedores
-docker compose up -d --build
-
-# 2. Instalar dependencias
-docker compose exec app composer install
-
-# 3. Generar clave de aplicación
-docker compose exec app php artisan key:generate
-
-# 4. Ejecutar migraciones
-docker compose exec app php artisan migrate
-
-# 5. Cargar datos de prueba
-docker compose exec app php artisan db:seed
-
-# 6. Generar documentación Swagger
-docker compose exec app php artisan l5-swagger:generate
-```
-
-## 📋 Requisitos
-
-- Docker y Docker Compose v2
-- Puertos 8000 y 3306 disponibles
-
-> **Nota**: Este proyecto usa Docker Compose v2 (`docker compose` con espacio). Ver [DOCKER_COMPOSE_V2.md](DOCKER_COMPOSE_V2.md) para más información.
-
-## 🌐 Acceso
-
-- **API**: http://localhost:8000
-- **Documentación Swagger**: http://localhost:8000/api/documentation
-
-## 📚 Endpoints
-
-### Base URL: `http://localhost:8000/api/v1`
-
-| Método | Endpoint | Descripción |
 |--------|----------|-------------|
 | GET | `/nodes` | Listar nodos raíz |
 | POST | `/nodes` | Crear nodo |
@@ -170,7 +119,7 @@ docker compose exec app bash
 
 ## 📧 Contacto
 
-Para cualquier pregunta: reclutamiento+test@grupoapok.com
+Para cualquier pregunta: wilmugo.it@gmail.com
 
 ---
 

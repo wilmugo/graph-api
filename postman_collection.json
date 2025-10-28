@@ -1,0 +1,281 @@
+{
+  "info": {
+    "name": "Graph API - Tree Node Management",
+    "_postman_id": "graph-api-collection",
+    "description": "Colección de endpoints para la API de gestión de árbol de nodos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api/v1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Listar Nodos Raíz",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "en",
+            "type": "text",
+            "description": "Idioma (en, es, fr)"
+          },
+          {
+            "key": "Timezone",
+            "value": "UTC",
+            "type": "text",
+            "description": "Zona horaria"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/nodes?depth=1",
+          "host": ["{{base_url}}"],
+          "path": ["nodes"],
+          "query": [
+            {
+              "key": "depth",
+              "value": "1",
+              "description": "Profundidad de hijos a incluir"
+            }
+          ]
+        },
+        "description": "Obtiene todos los nodos raíz (sin padre)"
+      },
+      "response": []
+    },
+    {
+      "name": "Listar Nodos Raíz (Español)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "es",
+            "type": "text"
+          },
+          {
+            "key": "Timezone",
+            "value": "America/New_York",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/nodes?depth=2",
+          "host": ["{{base_url}}"],
+          "path": ["nodes"],
+          "query": [
+            {
+              "key": "depth",
+              "value": "2"
+            }
+          ]
+        },
+        "description": "Obtiene nodos raíz con títulos en español y zona horaria de Nueva York"
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Nodo Raíz",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "en",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 30,\n  \"parent_id\": null\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/nodes",
+          "host": ["{{base_url}}"],
+          "path": ["nodes"]
+        },
+        "description": "Crea un nuevo nodo raíz"
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Nodo Hijo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "en",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 31,\n  \"parent_id\": 30\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/nodes",
+          "host": ["{{base_url}}"],
+          "path": ["nodes"]
+        },
+        "description": "Crea un nodo hijo de un nodo existente"
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Nodo por ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "en",
+            "type": "text"
+          },
+          {
+            "key": "Timezone",
+            "value": "UTC",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/nodes/1",
+          "host": ["{{base_url}}"],
+          "path": ["nodes", "1"]
+        },
+        "description": "Obtiene un nodo específico por su ID"
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Nodo por ID (Francés)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "fr",
+            "type": "text"
+          },
+          {
+            "key": "Timezone",
+            "value": "Europe/Paris",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/nodes/5",
+          "host": ["{{base_url}}"],
+          "path": ["nodes", "5"]
+        },
+        "description": "Obtiene un nodo con título en francés y zona horaria de París"
+      },
+      "response": []
+    },
+    {
+      "name": "Listar Hijos de un Nodo",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "en",
+            "type": "text"
+          },
+          {
+            "key": "Timezone",
+            "value": "UTC",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/nodes/1/children?depth=1",
+          "host": ["{{base_url}}"],
+          "path": ["nodes", "1", "children"],
+          "query": [
+            {
+              "key": "depth",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Obtiene los hijos directos de un nodo"
+      },
+      "response": []
+    },
+    {
+      "name": "Listar Hijos Recursivos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "es",
+            "type": "text"
+          },
+          {
+            "key": "Timezone",
+            "value": "America/Mexico_City",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/nodes/1/children?depth=3",
+          "host": ["{{base_url}}"],
+          "path": ["nodes", "1", "children"],
+          "query": [
+            {
+              "key": "depth",
+              "value": "3",
+              "description": "Profundidad de 3 niveles"
+            }
+          ]
+        },
+        "description": "Obtiene los hijos de un nodo con profundidad de 3 niveles"
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar Nodo sin Hijos",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/nodes/9",
+          "host": ["{{base_url}}"],
+          "path": ["nodes", "9"]
+        },
+        "description": "Elimina un nodo que no tiene hijos"
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar Nodo con Hijos (Error)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/nodes/1",
+          "host": ["{{base_url}}"],
+          "path": ["nodes", "1"]
+        },
+        "description": "Intenta eliminar un nodo con hijos (debe fallar)"
+      },
+      "response": []
+    }
+  ]
+}

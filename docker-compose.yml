@@ -1,0 +1,52 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: graph-api-app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+    networks:
+      - graph-api-network
+    depends_on:
+      - db
+
+  nginx:
+    image: nginx:alpine
+    container_name: graph-api-nginx
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - graph-api-network
+    depends_on:
+      - app
+
+  db:
+    image: mysql:8.0
+    container_name: graph-api-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: graph_api
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_PASSWORD: password
+      MYSQL_USER: graph_user
+    ports:
+      - "3306:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    networks:
+      - graph-api-network
+
+networks:
+  graph-api-network:
+    driver: bridge
+
+volumes:
+  dbdata:
+    driver: local
